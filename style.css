@@ -1,4 +1,4 @@
-﻿@layer reset, base, components;
+@layer reset, base, components;
 @layer reset {
   *, *::before, *::after { box-sizing: border-box; }
   body, h1, h2, p, figure, blockquote, ul { margin: 0; }
@@ -16,10 +16,11 @@
   @media (prefers-color-scheme: dark) {
     :root { --page: #172321; --text: #eff7ee; --panel: #283936; --accent: #9de0c9; --danger: #ff9aab; }
   }
-  body { background: var(--page); color: var(--text); font: var(--small)/var(--leading) var(--font); }
+  body { background: var(--page); color: var(--text); font-family: var(--font), Arial, sans-serif; font-size: 1rem; line-height: var(--leading); }
   h1 { font-size: clamp(var(--medium), 1rem + 3vi, var(--large)); line-height: 1.18; }
-  h2 { font-size: var(--medium); }
+  h2 { font-size: 1.375rem; }
   p, li { max-inline-size: 65ch; }
+  figcaption { font-size: .875rem; }
   a { color: var(--accent); }
   img { display: block; max-inline-size: 100%; block-size: auto; object-fit: cover; }
 }
@@ -38,7 +39,7 @@
   input { accent-color: var(--accent); }
   input:user-invalid, select:user-invalid { border-color: var(--danger); }
   :where(a, button, summary, input, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  :where(a, button, input, select) { transition: color var(--speed), background-color var(--speed), border-color var(--speed); }
+  :where(a, button, input, select) { transition-property: color, background-color, border-color; transition-duration: 150ms; }
   @media (hover: hover) { a:hover, button:enabled:hover, input:hover, select:hover { background-color: var(--panel); text-decoration: underline; } }
   a:active, button:enabled:active, input:active, select:active { outline: 1px solid var(--accent); }
   :disabled { opacity: .65; cursor: not-allowed; }
